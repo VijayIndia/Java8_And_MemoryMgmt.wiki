@@ -1,5 +1,17 @@
+**Characteristics of Lambda Functions:**
 
-The following are the advantages of using Lambda functions from Java8
+1.Its an anonymous class ,it doesn’t have name ,modifiers and return types.
+
+2.Lamba Expression can have any number of parameters and any number of lines in a parenthesis.If multiple parameters is passed,then they can be separated by a ‘,’ 
+
+3.If only 1 parameter is passed,then parenthesis is optional.
+
+4.If the parameter can be guessed by Compiler,then datatype is not required.(This is called as Type Inference)
+
+5.If we need to return data from the lambda function, then no need to mention ‘return’ explicitly.
+
+
+**Advantages of Lambda functions:**
 
 1.To enable Functional Programming
 
