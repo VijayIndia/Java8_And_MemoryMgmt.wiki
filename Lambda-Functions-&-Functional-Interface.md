@@ -22,4 +22,7 @@
 4.To enable Parallel Processing
 
 
+**Applying Lambda:**
 
+1.Instead of Functional Interfaces -(Interfaces containing only 1 Abstract Method)(Ex:Comparator,Runnable,UserDefined Functional Interfaces)
+2.Instead of Anonymous inner classes -(When implementing interface directly,we get anonymous inner class Ex:Runnable r=new Runnable{}; )
