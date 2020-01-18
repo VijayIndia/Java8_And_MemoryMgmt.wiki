@@ -24,6 +24,6 @@
 
 **Applications of Lambda:**
 
-1.In User defined Functional Interfaces
+1.In User defined Functional Interfaces,(We can use the same functional interface for similar lambda implementations).
 
 2.In Prebuilt Interfaces -(Interfaces containing only 1 Abstract Method)(Ex:Comparator,Runnable,UserDefined Functional Interfaces)
