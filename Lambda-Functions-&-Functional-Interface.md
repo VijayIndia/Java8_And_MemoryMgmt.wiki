@@ -13,7 +13,7 @@
 
 **Advantages of Lambda functions:**
 
-1.To enable Functional Programming (Functional Interfaces are used to invoke Lambda function)
+1.To enable Functional Programming 
 
 2.More readable,concise,maintainable code
 
@@ -27,3 +27,9 @@
 1.In User defined Functional Interfaces,(We can use the same functional interface for similar lambda implementations).
 
 2.In Prebuilt Interfaces -(Interfaces containing only 1 Abstract Method)(Ex:Comparator,Runnable,UserDefined Functional Interfaces)
+
+**Functional Interface:**
+
+1.Functional Interfaces are used to invoke Lambda function.
+
+2.Rule for Functional Interfaces is it should have only 1 Abstract method,but it can have any number of default or static methods.
