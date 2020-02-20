@@ -33,3 +33,5 @@
 1.Functional Interfaces are used to invoke Lambda function.
 
 2.Rule for Functional Interfaces is it should have only 1 Abstract method,but it can have any number of default or static methods.
+
+3.To denote a Interface as Functional Interface , we use @FunctionalInterface
