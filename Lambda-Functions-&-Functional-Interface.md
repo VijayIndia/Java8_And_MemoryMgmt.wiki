@@ -30,7 +30,7 @@
 
 **Functional Interface:**
 
-1.Functional Interfaces are used to invoke Lambda function.
+1.Functional Interfaces are used to invoke Lambda function.(because lambda function doesn't have name, so we need some method name to invoke and that too only 1 method should be present).
 
 2.Rule for Functional Interfaces is it should have only 1 Abstract method,but it can have any number of default or static methods.
 
