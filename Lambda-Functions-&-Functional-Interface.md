@@ -13,7 +13,7 @@
 
 **Advantages of Lambda functions:**
 
-1.To enable Functional Programming
+1.To enable Functional Programming (Functional Interfaces are used to invoke Lambda function)
 
 2.More readable,concise,maintainable code
 
