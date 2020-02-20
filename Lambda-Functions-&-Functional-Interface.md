@@ -34,4 +34,4 @@
 
 2.Rule for Functional Interfaces is it should have only 1 Abstract method,but it can have any number of default or static methods.
 
-3.To denote a Interface as Functional Interface , we use @FunctionalInterface Annotation
+3.To denote a Interface as Functional Interface , we use @FunctionalInterface Annotation (It will force an Interface to contain only 1 abstract method).
