@@ -1,6 +1,6 @@
 **Characteristics of Lambda Functions:**
 
-1.Its an anonymous class ,it doesn’t have name ,modifiers and **return types**.
+1.Its an anonymous class ,it doesn’t have name ,modifiers and return types.
 
 2.Lamba Expression can have any number of parameters and any number of lines in a parenthesis.If multiple parameters is passed,then they can be separated by a ‘,’ 
 
