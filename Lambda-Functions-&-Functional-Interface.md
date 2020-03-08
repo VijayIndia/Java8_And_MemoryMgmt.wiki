@@ -101,6 +101,45 @@ Example of Default Function:
 
 **Static Function:**
 
-1.Main reason of Static method in interface is to define utility class.
+1.We can't **overwrite the static** method.
 
-2.For Calling Static Methods, we need to call InterfaceName.methodName()
+2.Main reason of Static method in interface is to define utility class.
+
+3.For Calling Static Methods, we need to call InterfaceName.methodName().
+
+Predefined Interfaces:
+
+**i)Predicate Function:**
+               It's a functional interface, with test(T t) method that validates a condition and returns a boolean response.
+            
+i)**test(T t)**//Abstract Method
+
+ii)**negate()**//Default Method -Not Operation is performed
+
+iii)**and()**//Default Method -And Operation is performed
+
+iv)**or()**//Default Method -Or Operation is performed
+
+Example1:
+
+            Predicate<Integer> p=t->(t>10);
+            p.test(11);//Expected result is true
+            p.test(8);//Expected result is false
+
+Example 2:
+
+            Predicate<Employee> p=employee->(employee.getSalary()>10000);
+            p.test(new Employee(1,11000));//Expected result is true
+            p.test(new Employee(2,8000));//Expected result is false
+
+Example 3:
+
+            Predicate<String> p1=s->s.length()>0;
+            Predicate<String> p2=s->s.charAt(0)=='K';
+            m1(p1.and(p2),"Kishore");
+            
+            public void m1(Predicate<String> p, String str){
+              if(p.test(str)){
+                System.out.println("str->"+str);  
+              }   
+            }  
