@@ -137,7 +137,9 @@ Example 3:
             Predicate<String> p1=s->s.length()>0;
             Predicate<String> p2=s->s.charAt(0)=='K';
             m1(p1.and(p2),"Kishore");
-            
+            m1(p1.or(p2),"Kishore");
+            m1(p1.negate(),"");
+
             public void m1(Predicate<String> p, String str){
               if(p.test(str)){
                 System.out.println("str->"+str);  
