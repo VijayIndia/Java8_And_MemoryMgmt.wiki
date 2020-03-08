@@ -35,3 +35,72 @@
 2.Rule for Functional Interfaces is it should have only 1 Abstract method,but it can have any number of default or static methods.
 
 3.To denote a Interface as Functional Interface , we use @FunctionalInterface Annotation (It will force an Interface to contain only 1 abstract method).
+
+**Default Function:**
+
+1.An Interface can have 1 or more number of default methods in an interface.
+
+Example of Default Function:
+
+
+     interface InterfaceName{
+       default String method1(){
+          return "My Name is Method1";
+       }
+       default String method2(){
+          return "My Name is Method2";
+       }
+     }
+
+2.If multiple Interface have the same default method, then it will create a conflict.To avoid it we need to override interface in the following way
+
+ <table>
+ <tr>
+  <td>
+      This is Overriding the interface method
+
+      interface Interface1 {
+         default String method1(){
+          return "Interface1::Method1";
+         }
+       }
+
+      interface Interface2 {
+       default String method1(){
+          return "Interface2::Method1";
+       }
+     }
+     class InterfaceImpl implements Interface1,Interface2{
+        public String method1(){
+            
+        }
+     }
+ </td>
+ <td>
+      This is Specifying to use the Interface1 Default Method
+
+      interface Interface1 {
+         default String method1(){
+          return "Interface1::Method1";
+         }
+       }
+
+      interface Interface2 {
+       default String method1(){
+          return "Interface2::Method1";
+       }
+     }
+     class InterfaceImpl implements Interface1,Interface2{
+        public String method1(){
+            Interface1.super.method1();
+        }
+     }
+ </td>
+ </tr>
+</table>
+
+**Static Function:**
+
+1.Main reason of Static method in interface is to define utility class.
+
+2.For Calling Static Methods, we need to call InterfaceName.methodName()
