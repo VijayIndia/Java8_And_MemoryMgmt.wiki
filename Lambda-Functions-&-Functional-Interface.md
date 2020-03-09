@@ -145,3 +145,38 @@ Example 3:
                 System.out.println("str->"+str);  
               }   
             }  
+
+**Function Interface:**
+         It's a functional interface, with apply(T InputType,K OutputType) method that performs an operation and returns 
+ the response.
+
+i)**apply(T inputType,K outputType)**//Abstract Method
+
+ii)**andThen()**//Default Method -Joining 2 Functional Interfaces are performed in order
+
+iii)**compose()**//Default Method -Joining 2 Functional Interfaces are performed in reverse order
+
+iv)**identity()**//Static Method -Returns the same Value whatever is passed as Input
+
+Example1:
+
+            Function<Integer,Integer> p=t->(t+10);
+            p.apply(11);//Expected result is 21
+            p.apply(8);//Expected result is 19
+
+Example 2:
+
+            Function<Employee,Integer> p=employee->(employee.getSalary()+10000);
+            Integer newSal=p.apply(new Employee(1,11000));//Expected result is 21000
+            Integer secSal=p.apply(new Employee(2,8000));//Expected result is 18000
+
+Example 3:
+
+            Function<Integer> p1=i->(i+1);
+            Function<Integer> p2=i->i*i;
+            Integer result=(p1.andThen(p2)).apply(2);//Expected Result is 9
+            Integer resul1=(p1.compose(p2)).apply(2);//Expected Result is 5
+           
+         
+
+
