@@ -147,8 +147,7 @@ Example 3:
             }  
 
 **Function Interface:**
-         It's a Predefined functional interface, with apply(T InputType,K OutputType) method that performs an operation and returns 
- the response.
+         It's a Predefined functional interface, with apply(T InputType,K OutputType) method that performs an operation and returns the response.
 
 i)**apply(T inputType,K outputType)**//Abstract Method
 
@@ -177,6 +176,12 @@ Example 3:
             Integer result=(p1.andThen(p2)).apply(2);//Expected Result is 9
             Integer resul1=(p1.compose(p2)).apply(2);//Expected Result is 5
            
-         
+**Consumer Interface:**
 
+            It's a Predefined functional interface, with accept(T InputType) method that performs an operation but doesn't return anything. 
+          
+  i)**accept(T inputType)**;//Abstract Method
+
+  ii)**andThen()**//Default Method -Joining 2 Consumer Interfaces are performed in order
+        
 
