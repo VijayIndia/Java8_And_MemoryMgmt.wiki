@@ -177,6 +177,7 @@ Example 3:
             Integer resul1=(p1.compose(p2)).apply(2);//Expected Result is 5
            
 **Consumer Interface:**
+
  It's a Predefined functional interface, with accept(T InputType) method that performs an operation but doesn't return anything. 
           
   i)**accept(T inputType)**;//Abstract Method
@@ -184,3 +185,13 @@ Example 3:
   ii)**andThen()**//Default Method -Joining 2 Consumer Interfaces are performed in order
         
 
+Example1:
+
+            Consumer<Integer> p=t->System.out.println("Value Passed="+t);
+            p.accept(11);//Expected result is "Value Passed=11"
+            p.accept(8);//Expected result is "Value Passed=8"
+
+Example 2:
+            Consumer<Integer> p1=i->System.out.println("i=>"+i);
+            Consumer<Integer> p2=j->System.out.println("j=>"+j);
+            (p1.andThen(p2)).accept(2);//Expected Result is "i=>2 j=>2"
