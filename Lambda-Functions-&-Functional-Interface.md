@@ -192,6 +192,7 @@ Example1:
             p.accept(8);//Expected result is "Value Passed=8"
 
 Example 2:
+
             Consumer<Integer> p1=i->System.out.println("i=>"+i);
             Consumer<Integer> p2=j->System.out.println("j=>"+j);
             (p1.andThen(p2)).accept(2);//Expected Result is "i=>2 j=>2"
