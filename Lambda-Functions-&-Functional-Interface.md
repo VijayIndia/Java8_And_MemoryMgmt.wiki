@@ -110,7 +110,7 @@ Example of Default Function:
 Predefined Interfaces:
 
 **i)Predicate Function:**
-               It's a functional interface, with test(T t) method that validates a condition and returns a boolean response.
+               It's a Predefined functional interface, with test(T t) method that validates a condition and returns a boolean response.
             
 i)**test(T t)**//Abstract Method
 
@@ -147,7 +147,7 @@ Example 3:
             }  
 
 **Function Interface:**
-         It's a functional interface, with apply(T InputType,K OutputType) method that performs an operation and returns 
+         It's a Predefined functional interface, with apply(T InputType,K OutputType) method that performs an operation and returns 
  the response.
 
 i)**apply(T inputType,K outputType)**//Abstract Method
