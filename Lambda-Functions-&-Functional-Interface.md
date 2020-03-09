@@ -177,8 +177,7 @@ Example 3:
             Integer resul1=(p1.compose(p2)).apply(2);//Expected Result is 5
            
 **Consumer Interface:**
-
-            It's a Predefined functional interface, with accept(T InputType) method that performs an operation but doesn't return anything. 
+ It's a Predefined functional interface, with accept(T InputType) method that performs an operation but doesn't return anything. 
           
   i)**accept(T inputType)**;//Abstract Method
 
