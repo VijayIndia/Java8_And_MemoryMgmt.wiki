@@ -21,7 +21,7 @@ Matching Logics :
       String resultStr = arrList.stream().filter(a->a.startsWith("One")).findFirst().orElse(null);
       String resultStr = arrList.stream().filter("One"::equalsIgnoreCase).findAny().ifPresentOrElse(b->System.out.println("Yes->"),()->System.out.println("No"));
 
-    The below Match() will return boolean, so the if...else condition needs to be written inside the Match().
+The below Match() will return boolean, so the if...else condition needs to be written inside the Match().
     Also the below Match() functions will need to be written inside the filter()
 
       boolean result = secondArrList.stream().anyMatch("two"::equalsIgnoreCase);
