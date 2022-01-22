@@ -34,3 +34,21 @@ The below example is using anyMatch() inside filter function
 Comparing 2 Stream functions using anyMatch :
 
       arrList.stream().filter(a->secondArrList.stream().anyMatch(s->s.equalsIgnoreCase(a))).findAny().ifPresentOrElse(b->S.O.P("Yes"),()->S.O.P("No"));
+
+Avoiding Duplicate Elements:
+
+       arrList.stream().distinct().collect(Collectors.toList());
+
+Sorting:
+
+       List<Integer> ascSortedList = arrList.stream().sorted().collect(Collectors.toList());//Default Ascending Sorting
+
+       List<Integer> descSortedList = arrList.stream().sorted(Comparator.reverseOrder()).collect(Collectors.toList());
+
+       List<Integer> customSortedList = arrList.stream().sorted(new Comparator<Employee>() {
+            @Override
+            public int compare(Employee o1, Employee o2) {
+                return e2.getSalary()-e1.getSalary();
+            }
+        }).collect(Collectors.toList());// Custom Sorting
+
