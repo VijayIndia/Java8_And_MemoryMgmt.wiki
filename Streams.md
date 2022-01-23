@@ -57,53 +57,54 @@ Sorting:
 3)Map
 4)Nested Map
 
-Create Operations:
+**Create Operations:**
 |Syntax|Usage|Example|
 |------|------|------|
 |collect(Collectors.toList())|Creating a List|orderList.stream().collect(Collectors.toList())|
 |collect(Collectors.toMap())|Creating a Map||
 
 
-Update Operations:
+**Update Operations:**
 |Syntax|Usage|Example|
 |------|------|------|
 |filter()|Filtering the List based on specified condition|productList.stream().filter(p->p.getCategory().equalsIgnoreCase("Books")).collect(Collectors.toList())|
-|map()|||
+|map()|Updating the value<br> in between streamii)mapToDouble()|productsList.stream().map(p->p.setPrice(p.getPrice()*0.9)).collect(Collectors.toList());|
+|mapToDouble()|Converting int value to Double<br>Similarly we have<br>&nbsp;&nbsp;&nbsp;&nbsp;i)mapToInt()<br>&nbsp;&nbsp;&nbsp;&nbsp;ii)mapToLong()<br>|productList.stream().mapToDouble(p->p.getPrice()).collect(Collectors.toList())|
 |flatMap()|||
 
-Read Operations:
+**Read Operations:**
 |Syntax|Usage|Example|
 |------|------|------|
-|map()|Updating the value<br> in between stream|productsList.stream().map(p->p.setPrice(p.getPrice()*0.9)).collect(Collectors.toList());|
-|mapToDouble()|Converting int value to Double|productList.stream().mapToDouble(p->p.getPrice()).collect(Collectors.toList())|
-|min()||productsList.stream().min(Comparator.comparing(Product::getPrice))|
-|max()|||
+|min()|Find the minimum element in the list|productsList.stream().min(Comparator.comparing(Product::getPrice))|
+|max()|Find the maximum element in the list|productsList.stream().**max(Comparator.comparing(Product::getPrice))**.ifPresent(p->S.O.P(p.getPrice()));|
 |average()|It rerturns the average.<br>Its an terminal operator|orderList.stream().average();|
 |summaryStatistics()|It has all the statistics<br> such as Avg,Sum,Min,Max,|productsList.stream().summaryStatistics();|
 |peek()|It works only in Intermediate Operation,<br> it wont work in Terminal end as we have forEach...|orderList.stream().peek(o->System.out.println(o.getId()));|
 
 
-Delete Operations:
+**Delete Operations:**
 
 |Syntax|Usage|Example|
 |------|------|------|
 ||||
 
 
-**Optional Operations:**
+**Optional Operations available for Terminal Operators:**
 
 |Syntax|Usage|Example|
 |------|------|------|
-|min()|||
-|max()|||
+|min()|As if element list can be empty,its provided as optional |productsList.stream().**min(Comparator.comparing(Product::getPrice))**.ifPresent(p->S.O.P(p.getPrice()));|
+|max()|As if element list can be empty,its provided as optional|productsList.stream().**max(Comparator.comparing(Product::getPrice))**.ifPresent(p->S.O.P(p.getPrice()));|
 |average()|||
+||||
 
 **Operations to Skip Optional:**
 
 |Syntax|Usage|Example|
 |------|------|------|
-|ifPresent|It can be embedded with with any optional parameters||
+|ifPresent|It can be embedded with with any optional parameters|List<Integer> arrList =  Arrays.asList(1,2,3,4,5);<br>arrList.stream().mapToInt(a->a).min().**ifPresent**(a->System.out.println(a));<br>|
 |ifPresentOrElse|This is present only from Java9||
+|get()|This can be retrieved directly without checking ifPresent|productsList.stream().min(Comparator.comparing(Product::getPrice))**.get()**;|
 
 
 
