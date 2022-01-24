@@ -9,15 +9,18 @@
 |arrList.stream()|Creating a list of Streams|List<String> arrList = Arrays.asList("One","Two","Three");<br>Stream<String> arrStream= **arrList.stream()**;|
 |collect(Collectors.toList())|Creating a List|orderList.stream().collect(Collectors.toList())|
 |Collectors.toUnmodifiableList()|Creating a Unmodifiable list| arrList.stream().filter(a->a.startsWith("One")).collect(Collectors.toUnmodifiableList());|
-|collect(Collectors.toMap())|Creating a Map||
-
+|collect(Collectors.toMap(keyMapper,valueMapper))|Creating a Map based on list fields|productsList.stream().collect(**Collectors.toMap(Product::getId,Product::getName)**);|
+|collect(Collectors.toMap(keyMapper,Function.identity))|Creating a Map based on list Object against its own key - Function identity|productsList.stream().collect(**Collectors.toMap(Product::getId, Function.identity())**)|
+|collect(Collectors.toMap(keyMapper,valueMapper))|i)Creating a Map based on list Object against its own key - Function identity<br> ii)As the key is populated from List,it can contain duplicate elements which can throw illegalStateException<br>iii)By default it creates HashMap<br> |productsList.stream().collect(**Collectors.toMap(Product::getId, Function.identity())**)|
+|collect(Collectors.toMap(keyMapper,valueMapper,mergeFunction))|i)Creating a Map based on list Object against its own key - Function identity<br>ii)Merge function can be used to prevent duplicate keys and it overrides the duplicate and prevents illegalStateException<br>iii)By default it creates HashMap<br> |productsList.stream().collect(**Collectors.toMap(Product::getId, Function.identity(),(a,b)->a)**)|
+|collect(Collectors.toMap(keyMapper,valueMapper,mergeFunction,ConcurrentHashMap::new))|i)Creating a custom Map based on the need , it can be TreeMap or ConcurrentHashMap|productsList.stream().collect(**Collectors.toMap(Product::getId, Function.identity(),(a,b)->a),ConcurrentHashMap::new**)|
 
 **Update Operations:**
 |Syntax|Usage|Example|
 |------|------|------|
 |map()|Updating the value in between stream|productsList.stream().**map**(p->p.setPrice(p.getPrice()*0.9)).collect(Collectors.toList());|
 |mapToDouble()|Converting int value to Double<br>Similarly we have<br>&nbsp;&nbsp;&nbsp;&nbsp;i)mapToInt()<br>&nbsp;&nbsp;&nbsp;&nbsp;ii)mapToLong()<br>|productList.stream().**mapToDouble**(p->p.getPrice()).collect(Collectors.toList())|
-|flatMap()|||
+|flatMap()|i)It can be used in NestedStreams to flatten the list before performing read operations<br>ii)It should also be used before collecting it.|this.orderList.stream().<br>&nbsp;&nbsp;&nbsp;**.flatMap**(o->o.getProducts().stream())<br>&nbsp;&nbsp;&nbsp;.mapToDouble(p->p.getPrice())<br>&nbsp;&nbsp;&nbsp;.sum();|
 |findAny()|Return optional if the element is present|arrList.stream().filter(a->(a==1)).map(a->a+1).**findAny()**.ifPresent(a->System.out.println(a))|
 |findFirst()|Return optional if the first element is present||
 |.findFirst().orElse()||String resultStr = arrList.stream().filter(a->a.startsWith("One")).**findFirst()**.orElse(null);|
@@ -52,9 +55,9 @@
 |------|------|------|
 |min()|As if element list can be empty,its provided as optional |productsList.stream().**min(Comparator.comparing(Product::getPrice))**.ifPresent(p->S.O.P(p.getPrice()));|
 |max()|As if element list can be empty,its provided as optional|productsList.stream().**max(Comparator.comparing(Product::getPrice))**.ifPresent(p->S.O.P(p.getPrice()));|
-|average()|||
-|findAny()|As if element list ||
-|findFirst()|||
+|average()|As if element list can be empty,its provided as optional|Refer above|
+|findAny()|As chaunces of no element can be found|Refer above|
+|findFirst()|As chaunces of element can be found|Refer above|
 
 **Operations to Skip Optional:**
 
