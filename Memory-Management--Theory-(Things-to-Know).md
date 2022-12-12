@@ -38,7 +38,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv)-verbose:gc -Print the Console when Garbage Collection takes place
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Inorder to have an efficient Heap Size,Younger Generation should have less heap space<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v)-Xmn -Set the Size of Younger Generation<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vi)-XX:HeapDumpOnOutOfMemory-Creates a Heap Dump file<br><br><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vi)-XX:HeapDumpOnOutOfMemory-Creates a Heap Dump file , but in kubernetes pod this won't help as pod itself will crash/restart<br><br><br>
 
 
 **Types of Garbage Collector:**<br><br>
