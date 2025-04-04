@@ -5,7 +5,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;System.gc() ->Forcing the JVM to run Garbage Collector<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finalize()->It is a part of Garbage Collected,it runs before the block is destroyed.<br>
 
-**Generational Garbage Collection:**<br>
+**Generational Garbage Collection: (In Heap Memory)**<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;i)Young Generation->Eden,S0,S1<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ii)Old Generation<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iii)PermGen(Permanent Generation)<br>
@@ -13,7 +13,7 @@
 **Young Generation:**<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Eden->S0->S1<br>
 **Eden:**<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Objects are created in Eden.Once Eden becomes full,then the data is copied to S0.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Objects are created in Eden in Heap Memory.Once Eden becomes full,then the data is copied to S0.<br>
 **S0:**<br>
 	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;From Eden ,the data is copied to S0 or S1 accordingly.In some scenarios they are moved to S0 ,sometimes inorder to speedup they are moved as a whole from Eden to S1.During the next GC cycle,S0 is empty ,so if there are less data then Some contents are moved from S1 to S0.<br><br>
 
